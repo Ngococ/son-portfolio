@@ -1,72 +1,504 @@
-PE html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Nguyen Ngoc Son Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#0f172a;
+      color:white;
+    }
+
+    /* HEADER */
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:#020617;
+      padding:20px 0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav{
+      width:90%;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    nav h1{
+      color:#22d3ee;
+      font-size:40px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-size:18px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#22d3ee;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:120px 10%;
+      gap:60px;
+      background:
+      linear-gradient(
+      rgba(2,6,23,0.8),
+      rgba(15,23,42,0.9)
+      );
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h2{
+      font-size:70px;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      color:#22d3ee;
+    }
+
+    .hero-text p{
+      font-size:28px;
+      color:#cbd5e1;
+      margin-bottom:30px;
+    }
+
+    .hero-text button{
+      padding:15px 35px;
+      border:none;
+      border-radius:12px;
+      background:#22d3ee;
+      color:#020617;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .hero-text button:hover{
+      background:white;
+      transform:scale(1.05);
+    }
+
+    /* HERO IMAGE */
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:350px;
+      height:450px;
+      object-fit:cover;
+      border-radius:25px;
+      border:5px solid #22d3ee;
+      box-shadow:0 0 30px #22d3ee;
+      transition:0.4s;
+    }
+
+    .hero-image img:hover{
+      transform:scale(1.03);
+    }
+
+    /* SECTION */
+
+    section{
+      width:85%;
+      margin:auto;
+      padding:90px 0;
+    }
+
+    section h2{
+      color:#22d3ee;
+      font-size:42px;
+      margin-bottom:30px;
+    }
+
+    section p{
+      font-size:20px;
+      line-height:1.8;
+      color:#e2e8f0;
+    }
+
+    /* SKILLS */
+
+    .skills-container{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .skill{
+      background:#1e293b;
+      padding:15px 25px;
+      border-radius:12px;
+      transition:0.3s;
+      font-size:18px;
+    }
+
+    .skill:hover{
+      background:#22d3ee;
+      color:#020617;
+      transform:translateY(-5px);
+    }
+
+    /* PROJECTS */
+
+    .project-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      margin-bottom:30px;
+      transition:0.3s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .project-card h3{
+      color:#22d3ee;
+      font-size:30px;
+      margin-bottom:15px;
+    }
+
+    .project-card ul{
+      margin-left:25px;
+      margin-top:10px;
+      line-height:2;
+      color:#e2e8f0;
+    }
+
+    /* CONTACT */
+
+    .contact p{
+      margin-bottom:10px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#020617;
+      text-align:center;
+      padding:25px;
+      margin-top:50px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .hero-text h2{
+        font-size:50px;
+      }
+
+      .hero-text p{
+        font-size:22px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-image img{
+        width:280px;
+        height:350px;
+      }
+
+    }
+
+  </style>
 </head>
+
 <body>
 
+  <!-- HEADER -->
+
   <header>
+
     <nav>
+
       <h1>Nguyen Ngoc Son</h1>
+
       <ul>
         <li><a href="#about">About</a></li>
+        <li><a href="#career">Career Goal</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+
     </nav>
+
   </header>
 
+  <!-- HERO -->
+
   <section class="hero">
-    <h2>Hello, I'm Son</h2>
-    <p>Software Engineering Student</p>
-    <button id="alertBtn">Say Hello</button>
+
+    <div class="hero-text">
+
+      <h2>
+        Hello, I'm <span>Sơn</span>
+      </h2>
+
+      <p>
+        Backend Developer Intern (.NET)
+      </p>
+
+      <button id="helloBtn">
+        Say Hello
+      </button>
+
+    </div>
+
+    <div class="hero-image">
+
+      <!-- Đổi tên ảnh của bạn thành son.jpg -->
+      <img src="son.jpg" alt="Nguyen Ngoc Son">
+
+    </div>
+
   </section>
 
+  <!-- ABOUT -->
+
   <section id="about">
+
     <h2>About Me</h2>
+
     <p>
-      I am studying Software Engineering and learning Java, .NET,
-      Web Development and Japanese.
+      I am a Software Engineering student at FPT University.
+      I am learning Java, .NET, SQL Server, Web Development
+      and Japanese to become a professional Software Engineer.
     </p>
+
   </section>
+
+  <!-- CAREER -->
+
+  <section id="career">
+
+    <h2>Career Objective</h2>
+
+    <p>
+      Là sinh viên ngành Công nghệ Thông tin tại Đại học FPT,
+      tôi mong muốn được thực tập tại FPT Software để phát triển
+      kỹ năng lập trình Backend, nâng cao kinh nghiệm làm việc thực tế
+      và đóng góp vào các dự án phần mềm chuyên nghiệp.
+    </p>
+
+    <br>
+
+    <p>
+      Mục tiêu dài hạn là trở thành Software Engineer
+      có khả năng làm việc trong môi trường quốc tế.
+    </p>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+
+    <h2>Education</h2>
+
+    <p><strong>2022 - 2026</strong></p>
+
+    <p>FPT University Ha Noi</p>
+
+    <p>Major: Software Engineering</p>
+
+    <p>GPA: 3.1</p>
+
+  </section>
+
+  <!-- SKILLS -->
+
   <section id="skills">
+
     <h2>Skills</h2>
+
     <div class="skills-container">
+
       <div class="skill">HTML</div>
       <div class="skill">CSS</div>
       <div class="skill">JavaScript</div>
       <div class="skill">Java</div>
-      <div class="skill">SQL</div>
+      <div class="skill">SQL Server</div>
+      <div class="skill">JSP / Servlet</div>
+      <div class="skill">Bootstrap</div>
+      <div class="skill">.NET</div>
+      <div class="skill">Git / GitHub</div>
+
     </div>
+
   </section>
 
+  <!-- PROJECTS -->
+
   <section id="projects">
+
     <h2>Projects</h2>
 
     <div class="project-card">
-      <h3>Shoes Shopping Website</h3>
-      <p>E-commerce website using JSP/Servlet.</p>
+
+      <h3>ShoesShopping Website</h3>
+
+      <p>
+        <strong>Time:</strong>
+        T4/2025 - T7/2025
+      </p>
+
+      <p>
+        <strong>Description:</strong>
+        Website bán và quản lý giày.
+      </p>
+
+      <p>
+        <strong>Technology:</strong>
+        Java Servlet, JSP, Bootstrap
+      </p>
+
+      <ul>
+        <li>CRUD sản phẩm</li>
+        <li>Quản lý người dùng</li>
+        <li>Hiển thị danh sách sản phẩm</li>
+      </ul>
+
+      <p>
+        <strong>Role:</strong>
+        Backend Developer
+      </p>
+
     </div>
 
     <div class="project-card">
-      <h3>Student Management System</h3>
-      <p>CRUD project using Java and SQL Server.</p>
+
+      <h3>Player Management System</h3>
+
+      <p>
+        <strong>Time:</strong>
+        T8/2025 - T1/2026
+      </p>
+
+      <p>
+        <strong>Description:</strong>
+        Hệ thống quản lý cầu thủ.
+      </p>
+
+      <ul>
+        <li>Thêm cầu thủ</li>
+        <li>Kiểm tra trùng mã</li>
+        <li>Hiển thị danh sách</li>
+      </ul>
+
+      <p>
+        <strong>Role:</strong>
+        Full-stack Developer
+      </p>
+
     </div>
+
   </section>
 
-  <section id="contact">
+  <!-- CONTACT -->
+
+  <section id="contact" class="contact">
+
     <h2>Contact</h2>
+
     <p>Email: son290804@gmail.com</p>
+
+    <p>Phone: 0975268459</p>
+
+    <p>Address: Ha Noi, Viet Nam</p>
+
+    <p>
+      Facebook:
+      <a
+        href="https://www.facebook.com/share/1BTpKU43VY/?mibextid=wwXIfr"
+        target="_blank"
+        style="color:#22d3ee;"
+      >
+        Nguyễn Ngọc Sơn
+      </a>
+    </p>
+
   </section>
+
+  <!-- FOOTER -->
 
   <footer>
-    <p>© 2026 Nguyen Ngoc Son</p>
+
+    <p>
+      © 2026 Nguyen Ngoc Son Portfolio
+    </p>
+
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+
+    const helloBtn = document.getElementById("helloBtn");
+
+    helloBtn.addEventListener("click", function(){
+
+      alert("Hello! Welcome to my Portfolio!");
+
+    });
+
+  </script>
+
 </body>
 </html>
+```
